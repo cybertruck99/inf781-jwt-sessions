@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:3000
+@accessToken = PEGAR_ACCESS_TOKEN_AQUI
+
+### 1. Registrar usuario
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "usuario@test.com",
+  "password": "mipassword123"
+}
+
+### 2. Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "usuario@test.com",
+  "password": "mipassword123"
+}
+
+### 3. Ruta protegida /me
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{accessToken}}
+
+### 4. Listar sesiones activas
+GET {{baseUrl}}/auth/sessions
+Authorization: Bearer {{accessToken}}
+
+### 5. Refresh usando cookie httpOnly
+POST {{baseUrl}}/auth/refresh
+
+### 6. Logout usando cookie httpOnly
+POST {{baseUrl}}/auth/logout

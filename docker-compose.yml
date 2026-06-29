@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: inf781-jwt-sessions-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jwt_sessions_user
+      POSTGRES_PASSWORD: jwt_sessions_password
+      POSTGRES_DB: jwt_sessions_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
